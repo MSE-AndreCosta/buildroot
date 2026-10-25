@@ -1,0 +1,28 @@
+/dts-v1/;
+/ {
+    description = "Kernel configuration for Raspberry Pi 4";
+
+    configurations {
+        default = "conf-1";
+        conf-1 {
+            description = "Linux 6.6.28";
+            kernel = "kernel";
+        };
+    };
+
+    images {
+        kernel {
+            description = "Linux 6.6.28-v8 (64-bit)";
+            data = /incbin/("Image");
+            type = "kernel";
+            arch = "arm64";
+            os = "linux";
+            compression = "none";
+            load = <0x00080000>;
+            entry = <0x00080000>;
+            hash-1 {
+                algo = "sha256";
+            };
+        };
+    };
+};
