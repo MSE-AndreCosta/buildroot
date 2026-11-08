@@ -1,0 +1,12 @@
+--- openssh-9.9p1/version.h	2024-09-20 00:20:48.000000000 +0200
++++ patch/openssh-9.9p1/version.h	2026-11-08 17:59:19.446740400 +0100
+@@ -1,6 +1,6 @@
+ /* $OpenBSD: version.h,v 1.103 2024/09/19 22:17:44 djm Exp $ */
+ 
+-#define SSH_VERSION	"OpenSSH_9.9"
++#define SSH_VERSION  "My_Extreme_SecureShell"
+ 
+-#define SSH_PORTABLE	"p1"
+-#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
++#define SSH_PORTABLE ""
++#define SSH_RELEASE  SSH_VERSION SSH_PORTABLE
