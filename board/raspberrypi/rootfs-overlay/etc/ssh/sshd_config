@@ -1,0 +1,24 @@
+HostKey /etc/ssh/ssh_host_rsa_key
+# HostKey /etc/ssh/ssh_host_dsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+# HostKeyAlgorithms +ssh-dss
+
+# IPv4
+AddressFamily inet
+ListenAddress 0.0.0.0
+
+# Disable forwarding
+DisableForwarding yes
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+X11Forwarding no
+GatewayPorts no
+PermitTunnel no
+
+# Root login (for lab)
+PermitRootLogin yes
+
+# Banner shown before authentication
+Banner /etc/ssh/banner
