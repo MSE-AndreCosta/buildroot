@@ -1,0 +1,39 @@
+#!/bin/sh
+#
+# S40luks     Unlock and mount the LUKS-encrypted partition 3.
+#
+
+BOOT_DEV="/dev/mmcblk0p1"
+LUKS_DEV="/dev/mmcblk0p3"
+MAPPER="rootfs_luks"
+KEYFILE="/boot/passphrase"
+MNT="/mnt/luks"
+
+start() {
+	printf "Unlocking %s: " "$LUKS_DEV"
+	mkdir -p /boot "$MNT"
+	mount -t vfat -o ro "$BOOT_DEV" /boot || { echo "FAIL (boot)"; return 1; }
+	cryptsetup --key-file "$KEYFILE" open --type luks "$LUKS_DEV" "$MAPPER"
+	status=$?
+	umount /boot
+	[ "$status" -eq 0 ] || { echo "FAIL (open)"; return 1; }
+	mount -t ext4 "/dev/mapper/$MAPPER" "$MNT" || { echo "FAIL (mount)"; return 1; }
+	echo "OK"
+}
+
+stop() {
+	printf "Locking %s: " "$LUKS_DEV"
+	umount "$MNT" 2>/dev/null
+	cryptsetup close "$MAPPER" && echo "OK" || echo "FAIL"
+}
+
+case "$1" in
+	start|stop)
+		"$1";;
+	restart|reload)
+		stop
+		start;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
