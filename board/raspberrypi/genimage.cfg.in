@@ -2,6 +2,7 @@ image boot.vfat {
 	vfat {
 		files = {
 #BOOT_FILES#
+                    "passphrase"
 		}
 	}
 
@@ -21,5 +22,9 @@ image sdcard.img {
 	partition rootfs {
 		partition-type = 0x83
 		image = "rootfs.ext4"
+	}
+	partition rootfs-luks {
+		partition-type = 0x83
+		image = "rootfs.luks"
 	}
 }
